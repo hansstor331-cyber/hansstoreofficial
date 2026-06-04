@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hans Store Official</title>
+    <style>
+        :root {
+            --pink: #ff4d88;
+            --bg: #0a0a0c;
+            --card: #16161a;
+            --text-main: #ffffff;
+            --text-sub: #a1a1aa;
+            --tg-color: #0088cc;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: 0.3s; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text-main); font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; min-height: 100vh; }
+        .container { width: 100%; max-width: 450px; background: var(--bg); }
+
+        .hero-banner { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg); }
+        .hero-banner img { width: 100%; height: 100%; object-fit: cover; }
+        .gradient-overlay { position: absolute; bottom: 0; left: 0; width: 100%; height: 60%; background: linear-gradient(to top, var(--bg) 0%, transparent 100%); }
+        
+        .content { padding: 0 20px; margin-top: -60px; position: relative; z-index: 2; }
+        .logo-box { width: 90px; height: 90px; margin: 0 auto 15px; border-radius: 20px; border: 4px solid var(--bg); overflow: hidden; background: var(--card); }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .brand-name { font-size: 1.8rem; font-weight: 800; text-align: center; }
+        .brand-tagline { font-size: 0.75rem; color: var(--pink); text-align: center; font-weight: 600; letter-spacing: 1.5px; margin-bottom: 25px; text-transform: uppercase; }
+
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: var(--card); padding: 15px; border-radius: 16px; border: 1px solid #27272a; text-align: center; cursor: pointer; }
+        .stat-card:hover { border-color: var(--pink); }
+        .stat-card h3 { color: var(--pink); font-size: 1.2rem; }
+        .stat-card p { font-size: 0.7rem; color: var(--text-sub); }
+
+        .section-title { margin: 25px 0 15px; font-size: 0.85rem; color: var(--text-sub); text-transform: uppercase; }
+        .product-item { background: var(--card); padding: 10px; margin-bottom: 10px; border-radius: 14px; border: 1px solid #27272a; display: flex; align-items: center; gap: 15px; cursor: pointer; }
+        .product-item:hover { border-color: var(--pink); }
+        .product-icon { width: 45px; height: 45px; border-radius: 10px; object-fit: cover; }
+        
+        .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 12px; text-decoration: none; color: white; font-weight: 600; background: var(--card); border: 1px solid #27272a; }
+        .btn.primary { background: var(--pink); border: none; }
+        .btn.wa-popup { background: var(--pink); border: none; }
+        .btn.tg-popup { background: var(--tg-color); border: none; }
+        .btn:hover { filter: brightness(1.2); }
+        .btn svg { width: 20px; height: 20px; fill: currentColor; }
+        
+        .keunggulan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .keunggulan-card { background: var(--card); padding: 15px; border-radius: 16px; text-align: center; border: 1px solid #27272a; }
+        .svg-icon { width: 30px; height: 30px; stroke: var(--pink); fill: none; stroke-width: 2; margin-bottom: 5px; }
+        .footer { text-align: center; font-size: 0.7rem; color: #555; margin: 40px 0; }
+
+        #productPopup { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 9999; }
+        #productPopup.active { display: flex; }
+        .popup-card { background: var(--card); width: 90%; max-width: 350px; padding: 25px; border-radius: 20px; border: 1px solid #27272a; position: relative; }
+        .close-popup { position: absolute; top: 15px; right: 20px; font-size: 28px; cursor: pointer; color: white; }
+        .popup-img { width: 100%; max-height: 400px; object-fit: contain; border-radius: 12px; margin-bottom: 20px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero-banner">
+        <img src="https://cdn.phototourl.com/free/2026-06-03-66388bdd-5f79-4d10-8396-50dc222bbb7d.jpg" alt="Banner">
+        <div class="gradient-overlay"></div>
+    </div>
+
+    <div class="content">
+        <div class="logo-box"><img src="https://i.ibb.co.com/Nnd905qW/IMG-20260603-190536-118.jpg" alt="Logo"></div>
+        <h1 class="brand-name">HANS STORE</h1>
+        <div class="brand-tagline">Trusted Digital Store</div>
+
+        <div class="stats">
+            <div class="stat-card" onclick="window.location.href='https://t.me/testimonihansstore'"><h3>8K+</h3><p>Transaksi</p></div>
+            <div class="stat-card" onclick="window.location.href='https://t.me/hansstore_official/325'"><h3>2.7K+</h3><p>Pelanggan</p></div>
+        </div>
+
+        <a href="https://pricelisthanss.edgeone.app/" class="btn primary">Lihat Katalog Produk</a>
+
+        <h2 class="section-title">Produk Paling Laris</h2>
+        <div class="product-item" onclick="showPopup('Zepeto Zem', 'https://cdn.phototourl.com/free/2026-06-04-4d8327be-d3e4-434e-ad78-5f3867ac6a14.jpg')">
+            <img src="https://cdn.phototourl.com/free/2026-06-03-8cc66c69-e6d7-4e04-bc17-1b31659c5945.jpg" class="product-icon">
+            <span>Zepeto Zem</span>
+        </div>
+        <div class="product-item" onclick="showPopup('Robux Roblox', 'https://cdn.phototourl.com/free/2026-06-04-c64d6216-0c2a-4936-a15d-f9fd9e2e2168.jpg')">
+            <img src="https://cdn.phototourl.com/free/2026-06-03-e6652deb-ee33-45e1-a7b3-da45437064bc.jpg" class="product-icon">
+            <span>Robux Roblox</span>
+        </div>
+        <div class="product-item" onclick="showPopup('Premium Apps', 'https://cdn.phototourl.com/free/2026-06-04-ec7cd7b5-8bcd-47f9-8749-9724dc4b469e.jpg')">
+            <img src="https://cdn.phototourl.com/free/2026-06-03-59c2db85-2095-48a1-92bf-bca1678d9bc2.webp" class="product-icon">
+            <span>Premium Apps</span>
+        </div>
+
+        <h2 class="section-title">Mengapa Memilih Kami?</h2>
+        <div class="keunggulan-grid">
+            <div class="keunggulan-card"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><p>Proses Kilat</p></div>
+            <div class="keunggulan-card"><svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><p>100% Aman</p></div>
+            <div class="keunggulan-card"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><p>Admin Ramah</p></div>
+            <div class="keunggulan-card"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><p>Harga Murah</p></div>
+        </div>
+
+        <h2 class="section-title">Hubungi Kami Untuk Pemesanan</h2>
+        <a href="https://wa.me/6285232406508" class="btn"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.549 4.142 1.594 5.945L.057 24l6.33-1.658a11.87 11.87 0 005.667 1.44h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.486-8.417z"/></svg> WhatsApp Admin 1</a>
+        <a href="https://wa.me/6285759917630" class="btn"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.549 4.142 1.594 5.945L.057 24l6.33-1.658a11.87 11.87 0 005.667 1.44h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.486-8.417z"/></svg> WhatsApp Admin 2</a>
+        <a href="https://chat.whatsapp.com/CG6TvJHDCdrIbmaxHO3x7i" class="btn"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.549 4.142 1.594 5.945L.057 24l6.33-1.658a11.87 11.87 0 005.667 1.44h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.486-8.417z"/></svg> Grup WhatsApp</a>
+        <a href="http://t.me/selalusiapuntuk_mu" class="btn"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3l-4.23-1.36c-.92-.3-1.03-.92.21-1.4l15.49-5.97c.71-.27 1.35.12 1.15 1.05l-2.6 12.24c-.21 1.01-.84 1.25-1.7.78l-4.85-3.57z"/></svg> Telegram Admin</a>
+        <a href="https://t.me/hansstore_official" class="btn"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3l-4.23-1.36c-.92-.3-1.03-.92.21-1.4l15.49-5.97c.71-.27 1.35.12 1.15 1.05l-2.6 12.24c-.21 1.01-.84 1.25-1.7.78l-4.85-3.57z"/></svg> Channel Telegram</a>
+
+        <div class="footer">© 2026 Hans Store Official</div>
+    </div>
+</div>
+
+<div id="productPopup">
+    <div class="popup-card">
+        <span class="close-popup" onclick="hidePopup()">&times;</span>
+        <img id="popupImg" class="popup-img" src="">
+        <h3 id="popupTitle" style="text-align: center; color:white; margin-bottom: 20px;"></h3>
+        <a href="https://wa.me/6285232406508" class="btn wa-popup"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.549 4.142 1.594 5.945L.057 24l6.33-1.658a11.87 11.87 0 005.667 1.44h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.486-8.417z"/></svg> Beli via WhatsApp 1</a>
+        <a href="https://wa.me/6285759917630" class="btn wa-popup"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.549 4.142 1.594 5.945L.057 24l6.33-1.658a11.87 11.87 0 005.667 1.44h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.486-8.417z"/></svg> Beli via WhatsApp 2</a>
+        <a href="http://t.me/selalusiapuntuk_mu" class="btn tg-popup"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3l-4.23-1.36c-.92-.3-1.03-.92.21-1.4l15.49-5.97c.71-.27 1.35.12 1.15 1.05l-2.6 12.24c-.21 1.01-.84 1.25-1.7.78l-4.85-3.57z"/></svg> Beli via Telegram</a>
+    </div>
+</div>
+
+<script>
+    function showPopup(t, i) {
+        document.getElementById('popupTitle').innerText = t;
+        document.getElementById('popupImg').src = i;
+        document.getElementById('productPopup').classList.add('active');
+    }
+    function hidePopup() {
+        document.getElementById('productPopup').classList.remove('active');
+    }
+</script>
+
+</body>
+</html>
